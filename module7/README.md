@@ -2,7 +2,8 @@
 
 <!-- TOC -->
 * [Module 7: Computer Networks](#module-7-computer-networks)
-  * [Network Basics](#network-basics)
+* [Network Basics](#network-basics)
+* [Network Protocol](#network-protocol)
   * [OSI & TCP/IP Models](#osi--tcpip-models)
     * [**OSI Model (7 Layers)**](#osi-model-7-layers)
     * [**TCP/IP Model (4 Layers)**](#tcpip-model-4-layers)
@@ -31,47 +32,56 @@
 
 
 
-## Network Basics
-A computer network is a collection of interconnected devices that **communicate and share resources**. 
+# Network Basics
+
+A computer network is a collection of interconnected devices that **communicate and share resources**.
+
 These resources include **data, applications**, and **hardware** such as printers, storage, and servers.
 
+<img src="../resources/images/network-basics.png" alt="network basics"/>
+
 **Types of Networks:**
+
 - **LAN (Local Area Network):**  
   Covers a small geographic area such as a home, school, or office.
+
 - **WAN (Wide Area Network):**  
-  Covers large geographic areas, often connecting multiple LANs together (e.g., the Internet).
+  Covers large geographic areas, often connecting multiple LANs together.
+
 - **Internet:**  
-  The global system of interconnected private, public, academic, and government networks.
+  The global system of interconnected private, public, academic, and government networks that communicate using the Internet Protocol Suite (TCP/IP).
 
+# Network Protocol
 
-
-**Network Protocol**
-
-In data communication, **a protocol is a set of rules that governs data exchange between devices** in a network. 
+In data communication, **a protocol is a set of rules that governs data exchange between devices** in a network.
 
 It defines what, when, and how information is exchanged.
 
-Data transmission between devices involves complex processes — such as session establishment, error control, routing, 
-and synchronization.
+Data communication involves various functions, such as connection establishment, error detection and recovery, routing, flow control, and synchronization. These functions are handled by different protocols operating at different layers of the network architecture.
 
-Instead of using a single, large module, these functions are divided into smaller, independent modules, 
-similar to modular software design.
+Instead of using a single, large module, these functions are divided into smaller, independent modules, similar to modular software design.
 
-A protocol architecture is organized as a vertical stack of layers, where each layer performs specific 
-functions and communicates with the layer above and below it.
+A network protocol architecture is organized as a stack of layers. Each layer performs specific functions, provides services to the layer above it, and uses services provided by the layer below it.
+
+**Layered Architecture and Services**
 
 The lower layer provides services to the upper layer.
-    
-    For example; In OSI, Layer 3 provides services to Layer 4 by handling logical addressing and routing, 
-    enabling the Transport layer to deliver data to the correct destination across networks.
 
-On both the sender and receiver sides, each layer communicates with its corresponding (peer) layer on the 
-remote device using a common protocol.
+For example, in the OSI model, Layer 3 (Network Layer) provides services to Layer 4 (Transport Layer), including logical addressing and routing, enabling data to be delivered across interconnected networks.
 
-    When mapping the TCP/IP protocol suite to the OSI model, peer layers communicate using the following protocols:
-    Layer 4 ↔ Layer 4 use TCP/UDP
-    Layer 3 ↔ Layer 3 use IP
-    Layer 2 ↔ Layer 2 use Ethernet/Wi-Fi
+**Peer-to-Peer Communication**
+
+On both the sender and receiver sides, each layer communicates logically with its corresponding (peer) layer on the remote device using a common protocol.
+
+Although peer layers communicate logically, actual data transmission takes place through the lower layers of the protocol stack.
+
+When mapping the TCP/IP protocol suite to the OSI model, the following protocols provide examples of peer-layer communication:
+
+- **Layer 4 ↔ Layer 4:** TCP / UDP (Transport Layer)
+- **Layer 3 ↔ Layer 3:** IP (Network Layer)
+- **Layer 2 ↔ Layer 2:** Ethernet / Wi-Fi (Data Link Layer)
+
+**Note:** Transport-layer and network-layer communication operate end-to-end, whereas data-link communication generally takes place over individual network links (hop by hop).
     
 
 ## OSI & TCP/IP Models
