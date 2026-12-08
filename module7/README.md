@@ -6,7 +6,7 @@
 * [Network Protocol](#network-protocol)
   * [OSI & TCP/IP Models](#osi--tcpip-models)
     * [**OSI Model (7 Layers)**](#osi-model-7-layers)
-    * [**TCP/IP Model (4 Layers)**](#tcpip-model-4-layers)
+    * [TCP/IP Model (4 Layers)](#tcpip-model-4-layers)
     * [**OSI Model and Common Networking Protocols and Technologies**](#osi-model-and-common-networking-protocols-and-technologies)
   * [Packet Switching in the TCP/IP Protocol](#packet-switching-in-the-tcpip-protocol)
   * [Encapsulation of Data in the TCP/IP Model (Data → Segment → Packet → Frame)](#encapsulation-of-data-in-the-tcpip-model-data--segment--packet--frame)
@@ -71,17 +71,20 @@ For example, in the OSI model, Layer 3 (Network Layer) provides services to Laye
 
 **Peer-to-Peer Communication**
 
-On both the sender and receiver sides, each layer communicates logically with its corresponding (peer) layer on the remote device using a common protocol.
+On both the sender and receiver sides, each layer communicates logically with its corresponding (peer) layer on the 
+remote device using a common protocol.
 
 Although peer layers communicate logically, actual data transmission takes place through the lower layers of the protocol stack.
 
 When mapping the TCP/IP protocol suite to the OSI model, the following protocols provide examples of peer-layer communication:
 
-- **Layer 4 ↔ Layer 4:** TCP / UDP (Transport Layer)
-- **Layer 3 ↔ Layer 3:** IP (Network Layer)
-- **Layer 2 ↔ Layer 2:** Ethernet / Wi-Fi (Data Link Layer)
+- **Transport ↔ Transport:** TCP / UDP
+- **Internet ↔ Internet:** IP
+- **Network Access ↔ Network Access:** Ethernet / Wi‑Fi (MAC addressing and media access)
+- **Physical transmission:** Electrical, optical, or wireless signals
 
-**Note:** Transport-layer and network-layer communication operate end-to-end, whereas data-link communication generally takes place over individual network links (hop by hop).
+**Note:** Transport-layer and network-layer communication operate end-to-end, whereas data-link communication 
+generally takes place over individual network links (hop by hop).
     
 
 ## OSI & TCP/IP Models
@@ -104,11 +107,12 @@ Peer layers on sender and receiver sides use the same protocol to exchange data 
 6. **Data Link** – Manages framing, physical addressing (MAC), and error detection (e.g., Ethernet).
 7. **Physical** – Transmits raw bits over the physical medium (cables, fiber, radio signals).
 
-### **TCP/IP Model (4 Layers)**
-1. **Application** – Corresponds to OSI Application, Presentation, and Session layers.
-2. **Transport** – Corresponds to OSI Transport layer. Performs **application addressing** (TCP/UDP).
-3. **Internet** – Corresponds to OSI Network layer. Performs **logical addressing** and routing (IP).
-4. **Network Access** – Corresponds to OSI Data Link layer. Performs **physical addressing** (MAC).
+### TCP/IP Model (4 Layers)
+
+1. **Application** – Corresponds to the OSI **Application, Presentation, and Session** layers.
+2. **Transport** – Corresponds to the OSI **Transport** layer. Provides **process/service addressing using port numbers** and end-to-end communication (TCP/UDP).
+3. **Internet** – Corresponds to the OSI **Network** layer. Performs **logical addressing** and routing (IP).
+4. **Network Access** – Corresponds to the OSI **Data Link and Physical** layers. Performs **physical addressing** (MAC) and media access.
 
 
 ### **OSI Model and Common Networking Protocols and Technologies**
