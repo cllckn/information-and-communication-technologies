@@ -3,33 +3,39 @@
 <!-- TOC -->
 * [Module 7: Computer Networks](#module-7-computer-networks)
 * [Network Basics](#network-basics)
-* [Network Protocol](#network-protocol)
-  * [OSI & TCP/IP Models](#osi--tcpip-models)
-    * [**OSI Model (7 Layers)**](#osi-model-7-layers)
-    * [TCP/IP Model (4 Layers)](#tcpip-model-4-layers)
-    * [**OSI Model and Common Networking Protocols and Technologies**](#osi-model-and-common-networking-protocols-and-technologies)
-  * [Packet Switching in the TCP/IP Protocol](#packet-switching-in-the-tcpip-protocol)
-  * [Encapsulation of Data in the TCP/IP Model (Data → Segment → Packet → Frame)](#encapsulation-of-data-in-the-tcpip-model-data--segment--packet--frame)
-  * [IP Addressing, DNS, Ports, and Sockets](#ip-addressing-dns-ports-and-sockets)
-  * [Client-Server Architecture](#client-server-architecture)
-  * [Network Devices & Services in a Typical Network Infrastructure](#network-devices--services-in-a-typical-network-infrastructure)
-    * [**Firewall**](#firewall)
-    * [**NAT (Network Address Translation)**](#nat-network-address-translation)
-    * [**IPS / IDS (Intrusion Prevention / Detection System)**](#ips--ids-intrusion-prevention--detection-system)
-    * [**Router**](#router)
-    * [**Switch**](#switch)
-    * [**Wireless Controller (WLC)**](#wireless-controller-wlc)
-    * [**Access Point (AP)**](#access-point-ap)
-    * [1. Reverse Proxy / Load Balancer](#1-reverse-proxy--load-balancer)
-    * [2. Web Server (DMZ Zone)](#2-web-server-dmz-zone)
-    * [3. Application Server (Secure/Internal Zone)](#3-application-server-secureinternal-zone)
-    * [4. Database Server (Secure/Internal Zone)](#4-database-server-secureinternal-zone)
-    * [5. Network Zones](#5-network-zones)
-  * [Common Networking Tools](#common-networking-tools)
-  * [Hands-on Exercises 1](#hands-on-exercises-1)
+* [Network Protocol & Layered Architecture](#network-protocol--layered-architecture)
+  * [Peer-to-Peer Communication](#peer-to-peer-communication)
+* [OSI & TCP/IP Models](#osi--tcpip-models)
+  * [OSI Model (7 Layers)](#osi-model-7-layers)
+  * [TCP/IP Model (4 Layers)](#tcpip-model-4-layers)
+  * [OSI Model and Common Networking Protocols and Technologies](#osi-model-and-common-networking-protocols-and-technologies)
+    * [Layer 7 – Application](#layer-7--application)
+    * [Layer 6 – Presentation](#layer-6--presentation)
+    * [Layer 5 – Session](#layer-5--session)
+    * [Layer 4 – Transport](#layer-4--transport)
+    * [Layer 3 – Network](#layer-3--network)
+    * [Layer 2 – Data Link](#layer-2--data-link)
+    * [Layer 1 – Physical](#layer-1--physical)
+* [Packet Switching in the TCP/IP Protocol](#packet-switching-in-the-tcpip-protocol)
+* [Encapsulation of Data in the TCP/IP Model (Data → Segment → Packet → Frame)](#encapsulation-of-data-in-the-tcpip-model-data--segment--packet--frame)
+* [IP Addressing, DNS, Ports, and Sockets](#ip-addressing-dns-ports-and-sockets)
+* [Client-Server Architecture](#client-server-architecture)
+* [Network Devices & Services in a Typical Network Infrastructure](#network-devices--services-in-a-typical-network-infrastructure)
+  * [Firewall](#firewall)
+  * [**NAT (Network Address Translation)**](#nat-network-address-translation)
+  * [**IPS / IDS (Intrusion Prevention / Detection System)**](#ips--ids-intrusion-prevention--detection-system)
+  * [**Router**](#router)
+  * [**Switch**](#switch)
+  * [**Wireless Controller (WLC)**](#wireless-controller-wlc)
+  * [**Access Point (AP)**](#access-point-ap)
+  * [Reverse Proxy / Load Balancer](#reverse-proxy--load-balancer)
+  * [Web Server (DMZ Zone)](#web-server-dmz-zone)
+  * [Application Server (Secure/Internal Zone)](#application-server-secureinternal-zone)
+  * [Database Server (Secure/Internal Zone)](#database-server-secureinternal-zone)
+  * [Network Zones](#network-zones)
+* [Common Networking Tools](#common-networking-tools)
+* [Hands-on Exercises 1](#hands-on-exercises-1)
 <!-- TOC -->
-
-
 
 
 # Network Basics
@@ -38,7 +44,7 @@ A computer network is a collection of interconnected devices that **communicate 
 
 These resources include **data, applications**, and **hardware** such as printers, storage, and servers.
 
-<img src="../resources/images/network-basics.png" alt="network basics"/>
+![Network Basics](../resources/images/network-basics.png)
 
 **Types of Networks:**
 
@@ -51,7 +57,9 @@ These resources include **data, applications**, and **hardware** such as printer
 - **Internet:**  
   The global system of interconnected private, public, academic, and government networks that communicate using the Internet Protocol Suite (TCP/IP).
 
-# Network Protocol
+---
+
+# Network Protocol & Layered Architecture
 
 In data communication, **a protocol is a set of rules that governs data exchange between devices** in a network.
 
@@ -59,20 +67,17 @@ It defines what, when, and how information is exchanged.
 
 Data communication involves various functions, such as connection establishment, error detection and recovery, routing, flow control, and synchronization. These functions are handled by different protocols operating at different layers of the network architecture.
 
-Instead of using a single, large module, these functions are divided into smaller, independent modules, similar to modular software design.
+Layered architecture breaks network communication down into smaller, well-defined layers. Each layer can be designed, implemented, and maintained independently, provided its interfaces remain compatible.
 
 A network protocol architecture is organized as a stack of layers. Each layer performs specific functions, provides services to the layer above it, and uses services provided by the layer below it.
-
-**Layered Architecture and Services**
 
 The lower layer provides services to the upper layer.
 
 For example, in the OSI model, Layer 3 (Network Layer) provides services to Layer 4 (Transport Layer), including logical addressing and routing, enabling data to be delivered across interconnected networks.
 
-**Peer-to-Peer Communication**
+## Peer-to-Peer Communication
 
-On both the sender and receiver sides, each layer communicates logically with its corresponding (peer) layer on the 
-remote device using a common protocol.
+On both the sender and receiver sides, each layer communicates logically with its corresponding (peer) layer on the remote device using a common protocol.
 
 Although peer layers communicate logically, actual data transmission takes place through the lower layers of the protocol stack.
 
@@ -80,206 +85,222 @@ When mapping the TCP/IP protocol suite to the OSI model, the following protocols
 
 - **Transport ↔ Transport:** TCP / UDP
 - **Internet ↔ Internet:** IP
-- **Network Access ↔ Network Access:** Ethernet / Wi‑Fi (MAC addressing and media access)
+- **Network Access ↔ Network Access:** Ethernet / Wi-Fi (MAC addressing and media access)
 - **Physical transmission:** Electrical, optical, or wireless signals
 
-**Note:** Transport-layer and network-layer communication operate end-to-end, whereas data-link communication 
-generally takes place over individual network links (hop by hop).
-    
+**Note:** Transport-layer and Internet-layer communication operate end-to-end, whereas data-link communication generally takes place over individual network links (hop by hop).
 
-## OSI & TCP/IP Models
+---
 
-The OSI (Open Systems Interconnection) model is a conceptual framework used to understand and design network architectures.
+# OSI & TCP/IP Models
 
-It defines a set of protocols that enable communication between different systems, **independent of their 
-hardware or software** implementations.
+The **OSI (Open Systems Interconnection) model** is a conceptual reference model used to understand, describe, and design network architectures.
+
+It provides a standardized framework for organizing network communication into layers, independent of the underlying hardware and software implementations.
 
 The OSI model consists of seven distinct but related layers, each responsible for specific communication tasks.
 
-Peer layers on sender and receiver sides use the same protocol to exchange data successfully.
+Peer layers on the sender and receiver sides use the same protocol to exchange data logically.
 
-### **OSI Model (7 Layers)**
+## OSI Model (7 Layers)
+
 1. **Application** – Provides network services to application programs (e.g., HTTP, FTP).
-2. **Presentation** – Translates data formats, performs encryption and decryption, and handles data compression.
-3. **Session** – Establishes, manages, and terminates sessions between communicating systems.
-4. **Transport** – Ensures reliable (or best-effort) end-to-end data delivery and flow control (e.g., TCP/UDP).
+2. **Presentation** – Handles data format translation, encryption and decryption, and data compression.
+3. **Session** – Establishes, manages, and terminates communication sessions between systems.
+4. **Transport** – Provides end-to-end communication between applications running on different hosts. Supports reliable delivery (TCP) or connectionless, best-effort delivery (UDP), as well as flow control where supported.
 5. **Network** – Handles logical addressing and routing of packets (e.g., IP).
 6. **Data Link** – Manages framing, physical addressing (MAC), and error detection (e.g., Ethernet).
 7. **Physical** – Transmits raw bits over the physical medium (cables, fiber, radio signals).
 
-### TCP/IP Model (4 Layers)
+## TCP/IP Model (4 Layers)
 
-1. **Application** – Corresponds to the OSI **Application, Presentation, and Session** layers.
-2. **Transport** – Corresponds to the OSI **Transport** layer. Provides **process/service addressing using port numbers** and end-to-end communication (TCP/UDP).
-3. **Internet** – Corresponds to the OSI **Network** layer. Performs **logical addressing** and routing (IP).
-4. **Network Access** – Corresponds to the OSI **Data Link and Physical** layers. Performs **physical addressing** (MAC) and media access.
+The **TCP/IP model** describes the architecture of the Internet Protocol Suite, which is the foundation of Internet communication.
 
+1. **Application** – Corresponds to the OSI **Application, Presentation, and Session** layers. Provides network services and application-level communication.
+2. **Transport** – Corresponds to the OSI **Transport** layer. Provides process-to-process communication using port numbers and end-to-end data delivery (TCP/UDP).
+3. **Internet** – Corresponds to the OSI **Network** layer. Performs logical addressing and routing (IP).
+4. **Network Access** – Corresponds to the OSI **Data Link and Physical** layers. Handles framing, MAC addressing, media access, and physical transmission.
 
-### **OSI Model and Common Networking Protocols and Technologies**
+## OSI Model and Common Networking Protocols and Technologies
 
-![OSI and TCPIP](../resources/images/osi-tcpip.png)
+![OSI and TCP/IP](../resources/images/osi-tcpip.png)
 
-**Layer 7 – Application**
-* Allows internet applications to access the network.
-* **HTTP / HTTPS** – Provide web services to end users (HTTPS adds encryption for secure communication).  
-* **FTP** – Transfer files between client and server systems.  
-* **DNS** – Translate domain names into IP addresses.  
-* **SMTP / POP3 / IMAP** – Send and receive email messages.  
-* **Telnet** – Provide remote terminal access (unencrypted).  
-* **SSH** – Enable secure remote login and command execution (encrypted).  
-* **RTP / RTSP / SIP** – Support real-time streaming of voice and video.  
+### Layer 7 – Application
 
-**Layer 6 – Presentation**
-* Handles syntax translation, encryption, and compression before transmission.
-* **Data Formats** – JPEG, MPEG, ASCII, Unicode  
-* **Encryption** – SSL/TLS (though operates across multiple layers)
-* **Compression** – gzip, deflate
+- Allows application programs to access network services.
+- **HTTP / HTTPS** – Provide web communication between clients and web servers (HTTPS uses TLS to secure communication).
+- **FTP** – Transfers files between client and server systems.
+- **DNS** – Resolves domain names into IP addresses and provides other domain-related information.
+- **SMTP / POP3 / IMAP** – Support sending, retrieving, and managing email messages.
+- **Telnet** – Provides remote terminal access (unencrypted).
+- **SSH** – Enables secure remote login and command execution.
+- **RTP / RTSP / SIP** – Support real-time multimedia communication. RTP transports audio/video data, RTSP controls streaming sessions, and SIP establishes, manages, and terminates communication sessions.
 
+### Layer 6 – Presentation
 
-**Layer 5 – Session**
-* Establishes, manages, and terminates communication sessions between systems.
-* **SIP / RTSP** – Establish, manage, and terminate multimedia communication sessions.
-* **PPTP** – Point-to-Point Tunneling Protocol
-* **NetBIOS / RPC** – Manage and synchronize communication sessions between systems.
+- Handles data representation, format translation, encryption, and compression before transmission.
+- **Data Formats** – JPEG, MPEG, ASCII, Unicode.
+- **Encryption** – TLS provides encryption for application communication, although it does not map exclusively to the OSI Presentation layer.
+- **Compression** – gzip, deflate.
 
+### Layer 5 – Session
 
+- Establishes, manages, and terminates communication sessions between systems.
+- **SIP / RTSP** – Provide session establishment and management for multimedia communication. These are application-layer protocols in the TCP/IP architecture.
+- **PPTP** – Point-to-Point Tunneling Protocol, used for VPN tunneling.
+- **NetBIOS Session Service / RPC** – Provide session-oriented communication or remote procedure call mechanisms.
 
-**Layer 4 – Transport**
-* Performs application addressing.
-* **TCP** – Provides reliable, ordered, and error-checked data transmission.  
-* **UDP** – Enables fast, connectionless data transmission without reliability checks.
+**Note:** The OSI Presentation and Session layers are conceptual layers. In the TCP/IP architecture, their functions are generally implemented within application protocols and supporting libraries rather than as separate protocol layers.
 
+### Layer 4 – Transport
 
-**Layer 3 – Network**
-* Handles logical addressing and routing of data packets.
-* **IP (IPv4 / IPv6)** – Handles logical addressing and routing of data packets.  
-* **ICMP** – Sends error and diagnostic messages between network devices.  
-* **Routing Protocols (OSPF, RIP, BGP)** – Determine optimal paths for packet delivery.
+- Provides process-to-process communication using port numbers.
+- **TCP** – Provides reliable, ordered, and error-checked data transmission. Uses acknowledgments and retransmissions to recover from packet loss.
+- **UDP** – Enables connectionless, best-effort data transmission with low overhead. It does not guarantee delivery, ordering, or retransmission.
 
+### Layer 3 – Network
 
-**Layer 2 – Data Link**
-* Performs MAC(physical) addressing.
-* **Ethernet / Wi-Fi (802.11) / PPP / Frame Relay** – Define framing, error detection, and physical addressing (MAC).
-* **ARP** – Maps IP addresses to physical (MAC) addresses.
+- Handles logical addressing and routing of data packets.
+- **IP (IPv4 / IPv6)** – Provides logical addressing and packet forwarding across interconnected networks.
+- **ICMP** – Sends error and diagnostic messages between network devices.
+- **Routing Protocols (OSPF, RIP, BGP)** – Exchange routing information and help determine the paths used for packet delivery.
 
+### Layer 2 – Data Link
 
-**Layer 1 – Physical**
-* Handles the processes that transmit data bits over the medium.
-* **Coaxial Cable / Fiber Optic / Twisted Pair** – Physical media that carry electrical or optical signals.  
-* **Air (Wireless Medium)** – Used by Wi-Fi for radio wave transmission of data.  
-* **Signaling and Bit Transmission** – Convert digital data into physical signals for communication.
+- Handles MAC addressing, framing, media access, and error detection.
+- **Ethernet / Wi-Fi (IEEE 802.11) / PPP / Frame Relay** – Provide data-link communication mechanisms, including framing and error detection. Ethernet and Wi-Fi also use MAC addressing.
+- **ARP** – Resolves IPv4 addresses into corresponding MAC addresses on a local network.
+- **IPv6 Neighbor Discovery (NDP)** – Performs address resolution and other neighbor-related functions in IPv6 networks.
 
+### Layer 1 – Physical
 
+- Handles the transmission of data bits over the physical medium.
+- **Coaxial Cable / Fiber Optic / Twisted Pair** – Physical media that carry electrical or optical signals.
+- **Air (Wireless Medium)** – Used by Wi-Fi for radio-wave transmission of data.
+- **Signaling and Bit Transmission** – Convert digital data into physical signals for communication.
 
-## Packet Switching in the TCP/IP Protocol
+---
 
-In the **TCP/IP protocol suite**, data is transmitted using a method called **packet switching**.  
-Instead of sending an entire message as a single continuous stream, the message is **divided into smaller packets**. 
-Each packet travels **independently** across the network and may take **different routes** to reach the destination.
+# Packet Switching in the TCP/IP Protocol
 
-At each node, the entire packet is **received**, **temporarily stored**, and then **forwarded** to the next node until it reaches its destination.  
-The path each packet follows is determined by **routing protocols** (such as RIP, OSPF, or BGP), which dynamically select 
-the most efficient route based on network conditions and topology.
+In the **TCP/IP protocol suite**, network communication commonly uses a method called **packet switching**.
 
-When all packets arrive, the **receiving device** reassembles them in the correct order to reconstruct the original message.
+Instead of sending an entire message as a single continuous transmission, data is divided into smaller units called **packets** at the network layer.
 
-This method improves **network efficiency**, **reliability**, and **fault tolerance**:
-- **Efficiency:** Bandwidth is used **more efficiently**, as packets share network paths with others.
-- **Reliability:** Errors can be detected and corrected at the **transport layer** (e.g., TCP retransmission).
-- **Fault Tolerance:** Alternate routes can be used if a path fails.
+Each IP packet is forwarded independently across the network and may take a different route to reach its destination.
 
-Packet switching is the foundation of **modern Internet communication**, enabling scalable and robust data transfer 
-between billions of connected devices.
+At each router, an incoming packet is received, temporarily stored (buffered), and forwarded to the next hop toward its destination. This process is known as **store-and-forward packet switching**.
 
-![Packet Switching.](../resources/tcp-ip-packet-switching.png)
+The path packets follow is determined by routing decisions based on routing tables. Routing protocols (such as RIP, OSPF, and BGP) exchange routing information to help routers build and maintain these tables. The selected paths depend on routing metrics, network topology, and routing policies.
 
-## Encapsulation of Data in the TCP/IP Model (Data → Segment → Packet → Frame)
-As data moves through the TCP/IP layers, each layer **adds its own header information** — this process is called **encapsulation**.
+When packets arrive at the destination, the receiving device processes them according to the corresponding protocol. For example, TCP reassembles received segments into the original byte stream and ensures that data is delivered in the correct order.
 
-***Network Access layer additionally appends a trailer for error detection.***
+This method provides several advantages:
+
+- **Efficiency:** Network bandwidth is shared among multiple communication flows, allowing network resources to be used efficiently.
+- **Reliability:** Protocols such as TCP detect missing data and retransmit lost segments when necessary.
+- **Fault Tolerance:** Alternative routes may be used if a network path or router becomes unavailable.
+
+Packet switching is the foundation of **modern Internet communication**, enabling scalable and flexible data transfer between billions of connected devices.
+
+![Packet Switching](../resources/tcp-ip-packet-switching.png)
+
+---
+
+# Encapsulation of Data in the TCP/IP Model (Data → Segment → Packet → Frame)
+
+As data moves through the TCP/IP layers, each layer adds its own control information, typically in the form of headers. This process is called **encapsulation**.
+
+The Network Access layer also adds a trailer to the frame, which commonly contains error-detection information (such as the Frame Check Sequence in Ethernet).
 
 When data is sent:
-- Application Layer: Generates the original `data` (e.g., a web request) as a single continuous stream. 
-- Transport Layer: Divides data into `segments` and adds source and destination port numbers for process-level communication. Segment (TCP) / Datagram (UDP)
-- Internet Layer: Wraps each segment into a `packet` (also called a datagram) by adding IP addresses for routing across networks. 
-- Network Access Layer: Encapsulates packets into `frames` by adding MAC addresses and error-checking information for physical transmission. 
-- Finally, the frame is transmitted over the physical medium (cables (electrical signal), fiber(optical signals), air(radio signals)) toward its destination.
 
-When data is received, the reverse process, called **decapsulation**, occurs as each layer removes its header 
-(and trailer) to extract the original data.
+- **Application Layer:** Generates the original `data` (e.g., an HTTP request).
+- **Transport Layer:** Adds source and destination port numbers for process-level communication. TCP divides the application data stream into segments, while UDP encapsulates application data into datagrams.
+- **Internet Layer:** Encapsulates each transport-layer segment or datagram into an IP `packet` by adding source and destination IP addresses for routing across networks.
+- **Network Access Layer:** Encapsulates IP packets into `frames` by adding link-layer addressing and error-detection information.
+- **Physical transmission:** The frame is transmitted over the physical medium as electrical signals (copper cables), optical signals (fiber), or radio signals (wireless).
 
-![Data encapsulation.](../resources/tcp-ip-data-encapsulation.png)
+When data is received, the reverse process, called **decapsulation**, occurs. Each layer processes its corresponding header (and trailer, where applicable) and passes the extracted data to the layer above it.
 
-## IP Addressing, DNS, Ports, and Sockets
+![Data Encapsulation](../resources/tcp-ip-data-encapsulation.png)
 
-- **IP Address:** A unique identifier for a device on a network (e.g., 192.168.1.10).
-  - **IPv4:** 32-bit addresses (e.g., 192.168.0.1) (4.3 billion unique addresses).
-  - **IPv6:** 128-bit addresses for a larger address space (provides a vastly larger address space).
-- **DNS (Domain Name System):** Translates domain names (like `www.example.com`) into IP addresses.
-- **Port Numbers:** Identify specific applications or services on a device (e.g., Port 80 for HTTP, Port 25 for SMTP).
-- **Socket:** The combination of an IP address and port number (e.g., `192.168.1.10:8080`) — 
-represents a unique endpoint in network communication.
+---
 
-![Port addressing.](../resources/port-socket-address.png)
+# IP Addressing, DNS, Ports, and Sockets
 
+- **IP Address:** A logical identifier assigned to a network interface, used to identify and communicate with devices across IP networks.
+  - **IPv4:** Uses 32-bit addresses (e.g., `192.168.0.1`), providing approximately 4.3 billion possible addresses.
+  - **IPv6:** Uses 128-bit addresses, providing a vastly larger address space than IPv4.
 
-## Client-Server Architecture
+- **DNS (Domain Name System):** Translates domain names (such as `www.example.com`) into IP addresses. It can also provide other information through different DNS record types.
+
+- **Port Numbers:** Identify specific application services or communication endpoints on a device (e.g., TCP port 80 for HTTP, TCP port 443 for HTTPS, and TCP port 25 for SMTP).
+
+- **Socket:** A communication endpoint associated with a transport protocol, IP address, and port number. For example, `192.168.1.10:8080` represents an IP address and port combination. A TCP connection is uniquely identified by the protocol and the source and destination IP addresses and port numbers.
+
+![Port Addressing](../resources/port-socket-address.png)
+
+---
+
+# Client-Server Architecture
+
 In most network applications, communication follows a **client-server model**:
+
 - The **client** sends a request (e.g., a web browser requesting a webpage).
-- The **server** processes the request and sends back a response (e.g., a web server sending the page data).
+- The **server** processes the request and sends back a response (e.g., a web server sending webpage data).
 
-This model forms the foundation of Internet applications such as email, file sharing, and web browsing.
+This model forms the foundation of many Internet applications, including email, file sharing, and web browsing.
 
-![Client Server Architecture.](../resources/client-server.png)
+![Client Server Architecture](../resources/client-server.png)
 
+---
 
+# Network Devices & Services in a Typical Network Infrastructure
 
-
-
-## Network Devices & Services in a Typical Network Infrastructure
-
-This section introduces the core network devices, services, and security mechanisms commonly found in a 
-typical network infrastructure.
+This section introduces the core network devices, services, and security mechanisms commonly found in a typical network infrastructure.
 
 ![Modern Network Infrastructure](../resources/example-network-topology-diagram.png)
 
+## Firewall
 
-### **Firewall**
- 
-A network security system that **monitors and controls incoming and outgoing traffic** based on predefined rules.
+A network security system that **monitors and controls incoming and outgoing network traffic** based on predefined security rules.
 
 **Functions:**
-- Acts as a barrier between **trusted internal** and **untrusted external** networks
-- Implements **access control** policies using rule sets
-- Performs **stateful inspection** (tracks connection states)
-- Blocks malicious or unauthorized access attempts
+
+- Acts as a security barrier between **trusted internal** and **untrusted external** networks.
+- Implements access-control policies using rule sets.
+- Performs **stateful inspection** (tracks the state of network connections).
+- Blocks unauthorized access and traffic that violates security policies.
 
 **Example Rule:**  
-Allow HTTP/HTTPS to DMZ, deny all other inbound traffic.
+Allow HTTP/HTTPS traffic to the DMZ, while denying other inbound traffic.
 
-~~~shell
-sudo ufw allow ssh                          # allow incoming SSH (port 22) connections
-sudo ufw enable                             # enable and activate the firewall
-sudo ufw allow 80                           # allow HTTP traffic
-sudo ufw allow 443                          # allow HTTPS (secure web) traffic
-sudo ufw allow 3000                         # allow incoming traffic on port 3000
-sudo ufw allow 3005
-sudo ufw allow 5432/tcp                     # allow TCP traffic on port 5432 (PostgreSQL default)
-sudo ufw status                             # display current firewall status and rules
-sudo ufw allow from 176.106.98.12 to any port 5432 proto tcp   # allow only this IP to access port 5432 over TCP
-sudo ufw status numbered                                        # list rules with index numbers
-sudo ufw delete 4                         # delete rule number 4
-sudo ufw deny 22/tcp                       # block all incoming SSH connections (TCP port 22)
-sudo ufw disable                           # disable the firewall
-~~~
+```bash
+sudo ufw allow OpenSSH                 # Allow incoming SSH connections
+sudo ufw enable                        # Enable the firewall
+sudo ufw allow 80/tcp                  # Allow HTTP traffic
+sudo ufw allow 443/tcp                 # Allow HTTPS traffic
+sudo ufw allow 3000/tcp                # Allow TCP traffic on port 3000
+sudo ufw allow 3005/tcp                # Allow TCP traffic on port 3005
+sudo ufw status                        # Display current firewall status and rules
 
+# Allow only this IP address to access PostgreSQL over TCP
+sudo ufw allow from 176.106.98.12 to any port 5432 proto tcp
 
-### **NAT (Network Address Translation)**
+sudo ufw status numbered               # List rules with index numbers
+sudo ufw delete 4                      # Delete rule number 4
 
-Network Address Translation (NAT) is a technique used by routers and firewalls to **modify IP addresses** in packet 
-headers during transit **to manage address spaces**. 
+sudo ufw deny 22/tcp                   # Block incoming SSH connections
+sudo ufw disable                       # Disable the firewall
+```
 
-***It allows multiple devices on a private network to share a single 
+## **NAT (Network Address Translation)**
+
+Network Address Translation (NAT) is a technique used by routers and firewalls to **modify IP addresses** in packet
+headers during transit **to manage address spaces**.
+
+***It allows multiple devices on a private network to share a single
 public IP address and also adds a basic layer of security by hiding internal addresses.***
 
 **Types:**
@@ -301,12 +322,12 @@ public IP address and also adds a basic layer of security by hiding internal add
 
 ***NAT is not performed by a standard switch, wireless controller, or wireless access point.
 NAT requires Layer 3/4 processing and is typically handled by a router or firewall. Some advanced or multilayer devices
-(Layer 3 (multilayer) switches, Wi-Fi routers(AP))may support NAT, but in that case, they are acting as routers, not 
+(Layer 3 (multilayer) switches, Wi-Fi routers(AP))may support NAT, but in that case, they are acting as routers, not
 just switches or access devices.***
 
-### **IPS / IDS (Intrusion Prevention / Detection System)**
+## **IPS / IDS (Intrusion Prevention / Detection System)**
 
-IPS/IDS are security systems that monitor network traffic to detect (IDS) or detect and block (IPS) 
+IPS/IDS are security systems that monitor network traffic to detect (IDS) or detect and block (IPS)
 malicious activity and policy violations.
 
 **Differences:**
@@ -318,16 +339,16 @@ malicious activity and policy violations.
 - Anomaly-based
 - Policy-based
 
-***An IDS only monitors and alerts, while an IPS can actively control both incoming and outgoing traffic 
+***An IDS only monitors and alerts, while an IPS can actively control both incoming and outgoing traffic
 to prevent malicious activity.***
 
-### **Router**
+## **Router**
 
 Router is a network device that connects multiple networks and forwards data packets between them based on IP addresses.
 
 Connects devices in **different broadcast domains**.
 
-***A broadcast domain is the portion of a network in which a broadcast packet is received by all devices at 
+***A broadcast domain is the portion of a network in which a broadcast packet is received by all devices at
 Layer 2 (Data Link layer).***
 
 
@@ -338,7 +359,7 @@ Layer 2 (Data Link layer).***
 - Provides **Quality of Service (QoS)** for prioritizing traffic
 
 
-### **Switch**
+## **Switch**
 
 Connects devices within the same local network (Layer 2). Connects devices in the **same broadcast domain**
 
@@ -351,11 +372,11 @@ Connects devices within the same local network (Layer 2). Connects devices in th
 - MAC address learning and frame forwarding
 - VLAN segmentation
 
-***A switch connects devices within the same broadcast domain (same LAN or VLAN), while a router connects devices in 
+***A switch connects devices within the same broadcast domain (same LAN or VLAN), while a router connects devices in
 different broadcast domains (different networks/subnets) and does not forward broadcast traffic by default.***
 
-### **Wireless Controller (WLC)**
- 
+## **Wireless Controller (WLC)**
+
 Manages and controls multiple wireless access points from a central interface.
 
 **Functions:**
@@ -366,7 +387,7 @@ Manages and controls multiple wireless access points from a central interface.
 
 
 
-### **Access Point (AP)**
+## **Access Point (AP)**
 
 Allows wireless devices to connect to a wired network.
 
@@ -376,7 +397,7 @@ Allows wireless devices to connect to a wired network.
 - Handles user authentication and encryption
 
 
-### 1. Reverse Proxy / Load Balancer
+## Reverse Proxy / Load Balancer
 
 Stands between external clients and internal web servers to improve **performance, scalability, and security**.
 
@@ -394,7 +415,7 @@ User → Reverse Proxy → [Web Server 1 | Web Server 2 | Web Server 3]
 
 
 
-### 2. Web Server (DMZ Zone)
+## Web Server (DMZ Zone)
 
 Serves client web content (HTML/CSS/JS and requests for backend).
 
@@ -416,7 +437,7 @@ Security Notes:
 
 
 
-### 3. Application Server (Secure/Internal Zone)
+## Application Server (Secure/Internal Zone)
 
 Executes backend / business logic.
 
@@ -440,7 +461,7 @@ Security Notes:
 
 
 
-### 4. Database Server (Secure/Internal Zone)
+## Database Server (Secure/Internal Zone)
 
 Stores all structured/critical data.
 
@@ -465,7 +486,7 @@ Security Notes:
 
 
 
-### 5. Network Zones
+## Network Zones
 
 a) DMZ (Demilitarized Zone)
 
@@ -497,7 +518,7 @@ Contains trusted and sensitive systems.
 - Only specific traffic allowed from DMZ
 
 
-## Common Networking Tools
+# Common Networking Tools
 
 Brief overview of essential command-line utilities used to test, diagnose, and troubleshoot network connectivity.
 
@@ -756,11 +777,10 @@ netstat -i
 # powershell.exe -Command "New-NetIPAddress -InterfaceAlias 'Ethernet' -IPAddress 192.168.2.11 -PrefixLength 24"
 ```
 
-## Hands-on Exercises 1
+# Hands-on Exercises 1
 1. Identify your computer’s IP address and default gateway.
 2. Use `ping` to check connectivity to a known website (e.g., `ping google.com`).
 3. Use `traceroute` to observe the route packets take across the Internet.
 4. Perform a DNS lookup using `nslookup`.
 5. Practice using `netcat` to establish a simple TCP connection between two devices.
-
 
