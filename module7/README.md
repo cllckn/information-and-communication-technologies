@@ -117,7 +117,7 @@ Peer layers on sender and receiver sides use the same protocol to exchange data 
 
 ### **OSI Model and Common Networking Protocols and Technologies**
 
-![OSI and TCPIP](../resources/osi-tcpip.png)
+![OSI and TCPIP](../resources/images/osi-tcpip.png)
 
 **Layer 7 – Application**
 * Allows internet applications to access the network.
