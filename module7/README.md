@@ -524,7 +524,6 @@ Brief overview of essential command-line utilities used to test, diagnose, and t
 
 
 ```bash
-#!/bin/bash
 # ================================================================
 # Network commands — All entries shown in Bash (Ubuntu/macOS)
 # Windows equivalents are included as commented lines (still inside this bash script)
@@ -534,11 +533,19 @@ Brief overview of essential command-line utilities used to test, diagnose, and t
 # ifconfig / IP configuration
 # ---------------------------
 
-# ifconfig/ipconfig (interface configuration) is a command-line utility used to view and configure network 
-# interfaces on a system. (IP, MAC, Subnet mask ...)
+# ifconfig/ipconfig (interface configuration) is a command-line utility 
+# used to view and configure network interfaces on a system. (IP, MAC(ether), Subnet mask ...)
 
 ifconfig          # Show network interfaces and addresses (Ubuntu/macOS)
+# en0 ->(Ethernet-type network interface)
+# lo0 ->(Loopback interface)
+
+
 ipconfig          # Windows (PowerShell): Get-NetIPConfiguration
+# Wi-Fi interface: Wireless LAN adapter Wi-Fi
+# Ethernet interface: Ethernet adapter Ethernet
+# Loopback interface: Loopback Pseudo-Interface 1
+
 # Windows (CMD): 
 
 ifconfig -a             # Show all interfaces (including down ones)
@@ -567,8 +574,13 @@ sudo ifconfig en0 up      # enable Wi-Fi (often en0 on macOS)
 
 
 ping google.com               # Continuous pings until Ctrl+C (bash)
+# 64 bytes from 173.194.221.113: icmp_seq=0 ttl=104 time=63.939 ms
+
+
 ping google.com -c 3          # Send exactly 3 ICMP echo requests       
 ping -c 3 192.168.2.56          
+
+
 
 
 # ---------------------------
@@ -677,6 +689,7 @@ ssh wsan@102.168.1.12                       # SSH login (CLI)
 # Maps the route - Shows every router (hop) between you and the destination (can be used for topology discovery)
 # Measures latency - Reports round-trip time for each hop
 # Identifies problems - Shows where packets get lost or delayed
+# Uses TTL (Time to Live): A counter inside every IP packet that limits its lifespan by decrementing by 1 at each router (hop) it passes through.
 
 
 traceroute google.com
@@ -720,7 +733,9 @@ nslookup google.com
 Server:		172.16.0.1                 # DNS server your system is using (usually router / local DNS)
 Address:	172.16.0.1#53               # DNS server IP and port (53 = DNS)
 
-Non-authoritative answer:          # Response is from cache or another DNS server, not the main owner
+Non-authoritative answer:          # Response is from cache or another DNS server, not the main owner- An authoritative DNS server holds the official DNS records for a domain.
+# In this case, your local DNS server (192.168.100.1) obtained the answer from another DNS server, possibly through a recursive resolver or its cache.
+# The answer is still a valid DNS response; it simply did not come directly from the domain's authoritative DNS server.
 
 Name:	google.com                    # The domain name being resolved
 Address: 64.233.162.102             # One of Google's IPv4 addresses (load balancing)
@@ -776,11 +791,6 @@ netstat -i
 # powershell.exe -Command "Get-NetIPConfiguration"
 # powershell.exe -Command "New-NetIPAddress -InterfaceAlias 'Ethernet' -IPAddress 192.168.2.11 -PrefixLength 24"
 ```
+***
 
 # Hands-on Exercises 1
-1. Identify your computer’s IP address and default gateway.
-2. Use `ping` to check connectivity to a known website (e.g., `ping google.com`).
-3. Use `traceroute` to observe the route packets take across the Internet.
-4. Perform a DNS lookup using `nslookup`.
-5. Practice using `netcat` to establish a simple TCP connection between two devices.
-
