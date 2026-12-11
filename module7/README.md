@@ -520,6 +520,22 @@ Contains trusted and sensitive systems.
 
 # Common Networking Tools
 
+Modern software applications frequently communicate with other components and services over networks, including web 
+servers, REST APIs, databases, and cloud services.
+
+Software developers need to understand how these components communicate and how to troubleshoot communication 
+problems. When an application fails to connect to a remote service, the problem is not necessarily in the application 
+code. It may be caused by DNS resolution, network connectivity, firewall rules, port availability, or communication protocols.
+
+Common networking tools help developers:
+- Verify network connectivity between hosts.
+- Diagnose DNS resolution problems.
+- Check whether services are listening on expected ports.
+- Test HTTP requests and API endpoints.
+- Inspect network connections and packet exchanges.
+- Identify potential network-related causes of application failures.
+  Understanding and using these tools helps software developers diagnose problems more effectively, reduce debugging time, and build more reliable distributed applications.
+
 Brief overview of essential command-line utilities used to test, diagnose, and troubleshoot network connectivity.
 
 
@@ -582,35 +598,10 @@ ping -c 3 192.168.2.56
 
 
 
-
-# ---------------------------
-# tcpdump / packet capture
-# ---------------------------
-
-# tcpdump is a command-line packet sniffer and network analyzer that captures and displays TCP/IP and other protocol 
-# traffic passing through a network interface. It is commonly used for troubleshooting, monitoring, 
-# and security analysis.
-
-sudo tcpdump -i en0                     # Capture on Wi-fi interface
-sudo tcpdump -i lo0 port 3000           # Capture on loopback interface
-sudo tcpdump -i en0 port 80             # Capture only port 80 traffic
-sudo tcpdump -i en0 dst 173.194.116.162     # Packets destined to specific IP
-sudo tcpdump -i en0 '(icmp or udp)'     # Capture only ICMP or UDP
-sudo tcpdump -nnXSs 0 -i en0 'port 80'
-sudo tcpdump -nnXSs 0 -i en0 'port 3000'# Show headers + payload (hex/ASCII)
-sudo tcpdump -i en0 -w capture.pcap         # Save capture to file
-# Windows equivalents:
-# Use Wireshark/tshark or WinDump
-# tshark -i 1 -w capture.pcap
-# windump -i 1 port 80 -w capture.pcap
-# Or pktmon (Windows 10+):
-# pktmon start --capture -c 0
-# pktmon stop
-# pktmon pcapng PktMon.etl -o capture.pcapng
-
 # ---------------------------
 # netcat (nc / ncat) — socket testing, file transfer, raw requests
 # ---------------------------
+
 # Netcat (nc) is a lightweight networking tool used to establish basic TCP/UDP client or server connections 
 # for testing network communication.
 
@@ -677,6 +668,38 @@ ssh wsan@102.168.1.12                       # SSH login (CLI)
 #nmap -sU 192.168.96.1                       # UDP scan
 #nmap -sV 192.168.96.1                       # Version detection
 #nmap 192.168.96.0/24                        # Scan the whole /24 network
+
+
+
+
+
+
+# ---------------------------
+# tcpdump / packet capture
+# ---------------------------
+
+# tcpdump is a command-line packet sniffer and network analyzer that captures and displays TCP/IP and other protocol 
+# traffic passing through a network interface. It is commonly used for troubleshooting, monitoring, 
+# and security analysis.
+
+sudo tcpdump -i en0                     # Capture on Wi-fi interface
+sudo tcpdump -i lo0 port 3000           # Capture on loopback interface
+sudo tcpdump -i en0 port 80             # Capture only port 80 traffic
+sudo tcpdump -i en0 dst 173.194.116.162     # Packets destined to specific IP
+sudo tcpdump -i en0 '(icmp or udp)'     # Capture only ICMP or UDP
+sudo tcpdump -nnXSs 0 -i en0 'port 80'
+sudo tcpdump -nnXSs 0 -i en0 'port 3000'# Show headers + payload (hex/ASCII)
+sudo tcpdump -i en0 -w capture.pcap         # Save capture to file
+# Windows equivalents:
+# Use Wireshark/tshark or WinDump
+# tshark -i 1 -w capture.pcap
+# windump -i 1 port 80 -w capture.pcap
+# Or pktmon (Windows 10+):
+# pktmon start --capture -c 0
+# pktmon stop
+# pktmon pcapng PktMon.etl -o capture.pcapng
+
+
 
 
 # ---------------------------
